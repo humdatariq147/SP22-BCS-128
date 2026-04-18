@@ -1,0 +1,403 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- =================== HERO =================== -->
+<header class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1 class="hero-title">
+        <span class="gradient-text">AI-Powered</span><br />
+        Rainfall Prediction
+      </h1>
+      <p class="hero-subtitle">
+        Get accurate rainfall predictions using advanced machine learning algorithms and real-time meteorological data
+        from around the world.
+      </p>
+
+      <div class="hero-stats" aria-label="Key Stats">
+        <div class="stat-item">
+          <div class="stat-number">88%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Available</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">Global</div>
+          <div class="stat-label">Coverage</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="weather-animation">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="rain-drops"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- =================== MAIN =================== -->
+<div class="container">
+  <main id="prediction">
+    <!-- Card: Prediction -->
+    <section class="prediction-card" aria-labelledby="predict-title">
+      <div class="card-header">
+        <h2 id="predict-title"><i class="fas fa-cloud-sun" aria-hidden="true"></i> Weather Data Input</h2>
+        <p>Choose your preferred method to get weather data for rainfall prediction</p>
+      </div>
+
+      <!-- Mode Selection -->
+      <section id="mode-selection" aria-label="Mode Selection">
+        <div class="mode-selector">
+          <div class="mode-options">
+            <!-- City -->
+            <label class="mode-card active" data-mode="city">
+              <input type="radio" name="mode" value="city" checked />
+              <div class="mode-icon"><i class="fas fa-city" aria-hidden="true"></i></div>
+              <div class="mode-content">
+                <h3>City Search</h3>
+                <p>Enter any city name worldwide</p>
+              </div>
+              <div class="mode-check"><i class="fas fa-check" aria-hidden="true"></i></div>
+            </label>
+
+            <!-- Current -->
+            <label class="mode-card" data-mode="current">
+              <input type="radio" name="mode" value="current" />
+              <div class="mode-icon"><i class="fas fa-location-arrow" aria-hidden="true"></i></div>
+              <div class="mode-content">
+                <h3>Current Location</h3>
+                <p>Use GPS to detect your location</p>
+              </div>
+              <div class="mode-check"><i class="fas fa-check" aria-hidden="true"></i></div>
+            </label>
+
+            <!-- Manual -->
+            <label class="mode-card" data-mode="manual">
+              <input type="radio" name="mode" value="manual" />
+              <div class="mode-icon"><i class="fas fa-sliders-h" aria-hidden="true"></i></div>
+              <div class="mode-content">
+                <h3>Manual Input</h3>
+                <p>Enter weather data manually</p>
+              </div>
+              <div class="mode-check"><i class="fas fa-check" aria-hidden="true"></i></div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- City Input -->
+      <section id="city-section" class="input-section">
+        <div class="input-card">
+          <div class="input-header">
+            <i class="fas fa-city" aria-hidden="true"></i>
+            <h3>City Weather Lookup</h3>
+          </div>
+
+          <form id="city-form" novalidate>
+            <div class="search-container">
+              <div class="search-input-group">
+                <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                <input type="text" id="city" name="city" placeholder="Enter city name (e.g., London, New York, Tokyo)"
+                  required autocomplete="off" aria-label="City name" />
+                <div class="input-line"></div>
+              </div>
+
+              <button type="button" id="get-weather-city-btn" class="primary-btn" aria-label="Get Weather by City">
+                <span class="btn-text">Get Weather</span>
+                <i class="fas fa-arrow-right btn-icon" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="search-suggestions" id="city-suggestions" role="listbox" aria-label="City suggestions"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Current Location -->
+      <section id="current-location-section" class="input-section hidden" aria-hidden="true">
+        <div class="input-card">
+          <div class="input-header">
+            <i class="fas fa-location-arrow" aria-hidden="true"></i>
+            <h3>Current Location Weather</h3>
+          </div>
+
+          <div class="location-content">
+            <p>Allow location access to automatically fetch weather data for your current position.</p>
+            <button type="button" id="get-weather-current-btn" class="primary-btn location-btn"
+              aria-label="Detect my location">
+              <i class="fas fa-crosshairs" aria-hidden="true"></i>
+              <span>Detect My Location</span>
+            </button>
+            <div class="location-info">
+              <small><i class="fas fa-shield-alt" aria-hidden="true"></i> Your location data is not stored and only used
+                for weather lookup</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manual Input -->
+      <section id="manual-section" class="input-section hidden" aria-hidden="true">
+        <div class="input-card">
+          <div class="input-header">
+            <i class="fas fa-sliders-h" aria-hidden="true"></i>
+            <h3>Manual Weather Data Entry</h3>
+          </div>
+
+          <form id="manual-form" novalidate>
+            <div class="weather-grid">
+              <!-- Temperature -->
+              <div class="weather-group">
+                <h4><i class="fas fa-thermometer-half" aria-hidden="true"></i> Temperature</h4>
+                <div class="input-row">
+                  <div class="form-field">
+                    <label for="maxtemp_manual">Max Temp (°C)</label>
+                    <input type="number" id="maxtemp_manual" name="maxtemp_manual" placeholder="25.5" required
+                      step="0.1" />
+                    <div class="field-line"></div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="temparature_manual">Current Temp (°C)</label>
+                    <input type="number" id="temparature_manual" name="temparature_manual" placeholder="23.0" required
+                      step="0.1" />
+                    <div class="field-line"></div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="mintemp_manual">Min Temp (°C)</label>
+                    <input type="number" id="mintemp_manual" name="mintemp_manual" placeholder="18.5" required
+                      step="0.1" />
+                    <div class="field-line"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Humidity & Pressure -->
+              <div class="weather-group">
+                <h4><i class="fas fa-tint" aria-hidden="true"></i> Humidity &amp; Pressure</h4>
+                <div class="input-row">
+                  <div class="form-field">
+                    <label for="pressure_manual">Pressure (hPa)</label>
+                    <input type="number" id="pressure_manual" name="pressure_manual" placeholder="1015" required />
+                    <div class="field-line"></div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="humidity_manual">Humidity (%)</label>
+                    <input type="number" id="humidity_manual" name="humidity_manual" placeholder="65" required min="0"
+                      max="100" />
+                    <div class="field-line"></div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="dewpoint_manual">Dew Point (°C)</label>
+                    <input type="number" id="dewpoint_manual" name="dewpoint_manual" placeholder="15.2" required
+                      step="0.01" />
+                    <div class="field-line"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Wind & Sky -->
+              <div class="weather-group">
+                <h4><i class="fas fa-wind" aria-hidden="true"></i> Wind &amp; Sky</h4>
+                <div class="input-row">
+                  <div class="form-field">
+                    <label for="windspeed_manual">Wind Speed (m/s)</label>
+                    <input type="number" id="windspeed_manual" name="windspeed_manual" placeholder="3.5" required
+                      step="0.01" />
+                    <div class="field-line"></div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="winddirection_manual">Wind Direction (°)</label>
+                    <input type="number" id="winddirection_manual" name="winddirection_manual" placeholder="225"
+                      required min="0" max="360" />
+                    <div class="field-line"></div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="cloud_manual">Cloud Cover (%)</label>
+                    <input type="number" id="cloud_manual" name="cloud_manual" placeholder="40" required min="0"
+                      max="100" />
+                    <div class="field-line"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sunshine -->
+              <div class="weather-group">
+                <h4><i class="fas fa-sun" aria-hidden="true"></i> Sunshine</h4>
+                <div class="input-row">
+                  <div class="form-field full-width">
+                    <label for="sunshine_manual">Sunshine Hours</label>
+                    <input type="number" id="sunshine_manual" name="sunshine_manual" placeholder="8.5" required
+                      step="0.01" min="0" max="24" />
+                    <div class="field-line"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="predict-manual-btn" class="primary-btn predict-btn"
+              aria-label="Predict Rainfall (Manual)">
+              <i class="fas fa-brain" aria-hidden="true"></i>
+              <span>Predict Rainfall</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <!-- Weather Display -->
+    <section id="weather-section" class="input-section hidden" aria-hidden="true">
+      <div class="input-card weather-display-card">
+        <div class="input-header">
+          <i class="fas fa-cloud-sun" aria-hidden="true"></i>
+          <h3>Current Weather Data</h3>
+          <div class="weather-location" id="weather-location"></div>
+        </div>
+
+        <div class="weather-visualization">
+          <div class="weather-summary">
+            <div class="temp-display">
+              <span class="current-temp" id="display-temp">--°</span>
+              <div class="temp-range">
+                <span id="display-min">--°</span> / <span id="display-max">--°</span>
+              </div>
+            </div>
+            <div class="weather-icon-display">
+              <i class="fas fa-cloud weather-main-icon" id="weather-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <div class="weather-metrics">
+            <div class="metric-item">
+              <i class="fas fa-tint" aria-hidden="true"></i>
+              <span class="metric-label">Humidity</span>
+              <span class="metric-value" id="display-humidity">--%</span>
+            </div>
+            <div class="metric-item">
+              <i class="fas fa-eye" aria-hidden="true"></i>
+              <span class="metric-label">Pressure</span>
+              <span class="metric-value" id="display-pressure">-- hPa</span>
+            </div>
+            <div class="metric-item">
+              <i class="fas fa-wind" aria-hidden="true"></i>
+              <span class="metric-label">Wind</span>
+              <span class="metric-value" id="display-wind">-- m/s</span>
+            </div>
+            <div class="metric-item">
+              <i class="fas fa-cloud" aria-hidden="true"></i>
+              <span class="metric-label">Clouds</span>
+              <span class="metric-value" id="display-clouds">--%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Locked fields for ML payload -->
+        <form id="weather-form" novalidate>
+          <div class="weather-data-grid">
+            <!-- Temperature Data -->
+            <div class="data-group">
+              <h4>Temperature Data</h4>
+              <div class="data-row">
+                <div class="data-field">
+                  <label for="maxtemp">Max Temp (°C)</label>
+                  <input type="number" id="maxtemp" name="maxtemp" required readonly step="0.1" />
+                </div>
+                <div class="data-field">
+                  <label for="temparature">Current Temp (°C)</label>
+                  <input type="number" id="temparature" name="temparature" required readonly step="0.1" />
+                </div>
+                <div class="data-field">
+                  <label for="mintemp">Min Temp (°C)</label>
+                  <input type="number" id="mintemp" name="mintemp" required readonly step="0.1" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Atmospheric Data -->
+            <div class="data-group">
+              <h4>Atmospheric Data</h4>
+              <div class="data-row">
+                <div class="data-field">
+                  <label for="pressure">Pressure (hPa)</label>
+                  <input type="number" id="pressure" name="pressure" required readonly />
+                </div>
+                <div class="data-field">
+                  <label for="humidity">Humidity (%)</label>
+                  <input type="number" id="humidity" name="humidity" required readonly min="0" max="100" />
+                </div>
+                <div class="data-field">
+                  <label for="dewpoint">Dew Point (°C)</label>
+                  <input type="number" id="dewpoint" name="dewpoint" required readonly step="0.01" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Wind & Sky -->
+            <div class="data-group">
+              <h4>Wind &amp; Sky Conditions</h4>
+              <div class="data-row">
+                <div class="data-field">
+                  <label for="windspeed">Wind Speed (m/s)</label>
+                  <input type="number" id="windspeed" name="windspeed" required readonly step="0.01" />
+                </div>
+                <div class="data-field">
+                  <label for="winddirection">Wind Direction (°)</label>
+                  <input type="number" id="winddirection" name="winddirection" required readonly min="0" max="360" />
+                </div>
+                <div class="data-field">
+                  <label for="cloud">Cloud Cover (%)</label>
+                  <input type="number" id="cloud" name="cloud" required readonly min="0" max="100" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Solar -->
+            <div class="data-group">
+              <h4>Solar Data</h4>
+              <div class="data-row">
+                <div class="data-field full-width">
+                  <label for="sunshine">Sunshine Hours</label>
+                  <input type="number" id="sunshine" name="sunshine" required readonly step="0.01" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="predict-btn" class="primary-btn predict-btn" aria-label="Predict Rainfall">
+            <i class="fas fa-brain" aria-hidden="true"></i>
+            <span>Predict Rainfall</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="result-section" class="result-section" aria-live="polite" aria-atomic="true">
+      <div id="result" class="result-container"></div>
+    </section>
+  </main>
+</div>
+
+<!-- =================== HISTORY =================== -->
+<section id="history" class="history-section">
+  <div class="container">
+    <div class="history-header">
+      <h2><i class="fas fa-history" aria-hidden="true"></i> Prediction History</h2>
+      <button class="clear-history-btn" onclick="clearHistory()" aria-label="Clear prediction history">
+        <i class="fas fa-trash-alt" aria-hidden="true"></i> Clear History
+      </button>
+    </div>
+    <div id="history-container" class="history-grid"></div>
+  </div>
+</section>
+{% endblock %}

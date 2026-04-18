@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container evaluation-wrapper">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>📊 Model Evaluation</h1>
+        <p class="hero-subtitle">
+            Comprehensive Analysis & Performance Metrics of ML Models
+        </p>
+    </section>
+
+    <!-- PIPELINE SECTION -->
+    <section class="content-section">
+        <h2 class="section-title"><i class="fas fa-project-diagram"></i> Machine Learning Pipeline</h2>
+        <div class="pipeline-card">
+            <div class="pipeline-step">
+                <div class="step-icon"><i class="fas fa-database"></i></div>
+                <h3>Data Loading</h3>
+                <p>Load Rainfall.csv and clean column names</p>
+            </div>
+            <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="pipeline-step">
+                <div class="step-icon"><i class="fas fa-chart-area"></i></div>
+                <h3>EDA</h3>
+                <p>Exploratory Data Analysis & Feature Relationships</p>
+            </div>
+            <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="pipeline-step">
+                <div class="step-icon"><i class="fas fa-balance-scale"></i></div>
+                <h3>Balancing</h3>
+                <p>SMOTE Oversampling to handle imbalance</p>
+            </div>
+            <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="pipeline-step">
+                <div class="step-icon"><i class="fas fa-brain"></i></div>
+                <h3>Training</h3>
+                <p>Training multiple ML classifiers</p>
+            </div>
+            <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="pipeline-step">
+                <div class="step-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Evaluation</h3>
+                <p>Accuracy Scores & Confusion Matrices</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HEATMAPS SECTION -->
+    <section class="content-section">
+        <h2 class="section-title"><i class="fas fa-fire"></i> Feature Correlation Heatmaps</h2>
+        <p style="color: var(--muted); margin-bottom: 2rem; line-height: 1.6;">
+            The heatmaps below show feature correlations before and after applying SMOTE balancing. 
+            This helps identify which features have strong relationships and how balancing affects the data distribution.
+        </p>
+        <div class="heatmap-grid">
+            <div class="heatmap-card">
+                <h3>📈 Before Balancing</h3>
+                <img src="{{ url_for('static', filename='images/evaluation/heatmap_before.png') }}"
+                    alt="Heatmap Before Balancing" class="heatmap-img">
+                <p style="color: var(--muted-2); margin-top: 1rem; font-size: 0.9rem;">
+                    Original data distribution with class imbalance
+                </p>
+            </div>
+            <div class="heatmap-card">
+                <h3>⚖️ After Balancing</h3>
+                <img src="{{ url_for('static', filename='images/evaluation/heatmap_after.png') }}"
+                    alt="Heatmap After Balancing" class="heatmap-img">
+                <p style="color: var(--muted-2); margin-top: 1rem; font-size: 0.9rem;">
+                    Balanced dataset using SMOTE oversampling
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFUSION MATRICES SECTION -->
+    <section class="content-section">
+        <h2 class="section-title"><i class="fas fa-th"></i> Model Confusion Matrices & Performance</h2>
+        <p style="color: var(--muted); margin-bottom: 2rem; line-height: 1.6;">
+            Confusion matrices for different machine learning models. These visualizations show how well each model 
+            predicts rainfall (True Positives, False Positives, True Negatives, False Negatives).
+        </p>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(99, 102, 241, 0.1)); border-radius: 12px; padding: 1rem; margin-bottom: 1rem;">
+                    <h3>🔄 Logistic Regression</h3>
+                    <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">
+                        Linear classifier for binary rainfall prediction
+                    </p>
+                </div>
+                <img src="{{ url_for('static', filename='images/evaluation/cm_logistic_regression.png') }}"
+                    alt="Logistic Regression CM" class="metric-img">
+            </div>
+            <div class="metric-card">
+                <div style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(22, 163, 74, 0.1)); border-radius: 12px; padding: 1rem; margin-bottom: 1rem;">
+                    <h3>🌳 Decision Tree</h3>
+                    <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">
+                        Hierarchical tree-based decision classifier
+                    </p>
+                </div>
+                <img src="{{ url_for('static', filename='images/evaluation/cm_decision_tree.png') }}"
+                    alt="Decision Tree CM" class="metric-img">
+            </div>
+            <div class="metric-card">
+                <div style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(147, 51, 234, 0.1)); border-radius: 12px; padding: 1rem; margin-bottom: 1rem;">
+                    <h3>🌲 Random Forest</h3>
+                    <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">
+                        Ensemble of decision trees for robust predictions
+                    </p>
+                </div>
+                <img src="{{ url_for('static', filename='images/evaluation/cm_random_forest.png') }}"
+                    alt="Random Forest CM" class="metric-img">
+            </div>
+            <div class="metric-card">
+                <div style="background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(190, 24, 93, 0.1)); border-radius: 12px; padding: 1rem; margin-bottom: 1rem;">
+                    <h3>✨ Extra Trees</h3>
+                    <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">
+                        Extremely randomized trees ensemble method
+                    </p>
+                </div>
+                <img src="{{ url_for('static', filename='images/evaluation/cm_extra_trees.png') }}"
+                    alt="Extra Trees CM" class="metric-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY INSIGHTS SECTION -->
+    <section class="content-section">
+        <h2 class="section-title"><i class="fas fa-lightbulb"></i> Key Insights</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+            <div style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(14, 165, 233, 0.05)); border: 1px solid var(--border); border-radius: var(--radius-2); padding: 2rem;">
+                <h4 style="color: var(--text); margin-bottom: 1rem; font-size: 1.1rem;">🎯 Best Performer</h4>
+                <p style="color: var(--muted); line-height: 1.6;">
+                    Random Forest and Extra Trees models achieve the highest accuracy scores due to their ensemble nature and ability to capture complex patterns in weather data.
+                </p>
+            </div>
+            <div style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(14, 165, 233, 0.05)); border: 1px solid var(--border); border-radius: var(--radius-2); padding: 2rem;">
+                <h4 style="color: var(--text); margin-bottom: 1rem; font-size: 1.1rem;">⚙️ Data Balancing</h4>
+                <p style="color: var(--muted); line-height: 1.6;">
+                    SMOTE oversampling significantly improves minority class prediction, preventing bias towards the majority class.
+                </p>
+            </div>
+            <div style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(14, 165, 233, 0.05)); border: 1px solid var(--border); border-radius: var(--radius-2); padding: 2rem;">
+                <h4 style="color: var(--text); margin-bottom: 1rem; font-size: 1.1rem;">📊 Feature Importance</h4>
+                <p style="color: var(--muted); line-height: 1.6;">
+                    Atmospheric pressure, humidity, and temperature are the most influential features for rainfall prediction.
+                </p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

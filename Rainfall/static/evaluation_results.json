@@ -1,0 +1,54 @@
+{
+    "Logistic Regression": {
+        "accuracy": 0.81,
+        "confusion_matrix": [
+            [
+                45,
+                15
+            ],
+            [
+                4,
+                36
+            ]
+        ]
+    },
+    "Decision Tree": {
+        "accuracy": 0.84,
+        "confusion_matrix": [
+            [
+                49,
+                11
+            ],
+            [
+                5,
+                35
+            ]
+        ]
+    },
+    "Random Forest": {
+        "accuracy": 0.83,
+        "confusion_matrix": [
+            [
+                47,
+                13
+            ],
+            [
+                4,
+                36
+            ]
+        ]
+    },
+    "Extra Trees": {
+        "accuracy": 0.89,
+        "confusion_matrix": [
+            [
+                52,
+                8
+            ],
+            [
+                3,
+                37
+            ]
+        ]
+    }
+}

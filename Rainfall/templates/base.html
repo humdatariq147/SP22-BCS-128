@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enhanced Rainfall Prediction App | AI-Powered Weather Analytics</title>
+  <meta name="description" content="Accurate rainfall prediction using advanced machine learning algorithms and real-time weather data" />
+  <meta name="keywords" content="rainfall prediction, weather forecast, machine learning, AI, meteorology" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <noscript>Please enable JavaScript to use RaincastAI.</noscript>
+
+  <!-- =================== NAV =================== -->
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="nav-container">
+      <a class="nav-brand" href="{{ url_for('index') }}" aria-label="RaincastAI Home">
+        <i class="fas fa-cloud-rain nav-icon" aria-hidden="true"></i>
+        <span class="nav-title">RaincastAI</span>
+      </a>
+      <div class="nav-menu" role="navigation">
+        <a href="{{ url_for('index') }}" class="nav-link">
+          <i class="fas fa-home" aria-hidden="true"></i>
+          <span>Home</span>
+        </a>
+        <a href="{{ url_for('index') }}#prediction" class="nav-link">
+          <i class="fas fa-chart-line" aria-hidden="true"></i>
+          <span>Predict</span>
+        </a>
+        <a href="{{ url_for('model_evaluation') }}" class="nav-link">
+          <i class="fas fa-flask-vial" aria-hidden="true"></i>
+          <span>Evaluation</span>
+        </a>
+        <a href="{{ url_for('developer') }}" class="nav-link">
+          <i class="fas fa-code" aria-hidden="true"></i>
+          <span>Developer</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =================== CONTENT BLOCK =================== -->
+  {% block content %}{% endblock %}
+
+  <!-- =================== FOOTER =================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <i class="fas fa-cloud-rain" aria-hidden="true"></i>
+            <span>RaincastAI</span>
+          </div>
+          <p>Advanced rainfall prediction using cutting-edge artificial intelligence and machine learning models.</p>
+        </div>
+
+        <div class="footer-links" role="navigation" aria-label="Footer links">
+          <div class="link-group">
+            <h4><i class="fas fa-rocket"></i> Features</h4>
+            <a href="{{ url_for('index') }}#prediction">Prediction</a>
+            <a href="{{ url_for('model_evaluation') }}">Evaluation</a>
+            <a href="{{ url_for('index') }}#history">History</a>
+          </div>
+          <div class="link-group">
+            <h4><i class="fas fa-cogs"></i> Technology</h4>
+            <a href="#">Machine Learning</a>
+            <a href="#">Weather API</a>
+            <a href="#">Real-time Data</a>
+          </div>
+        </div>
+
+        <div class="footer-info">
+          <p><strong>&copy; 2025 RaincastAI System</strong></p>
+          <p>Powered by Advanced ML Models &amp; OpenWeatherMap API</p>
+          <p style="margin-top: 1rem; font-size: 0.8rem;">Designed & Developed with ❤️</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================== OVERLAYS & TOASTS =================== -->
+  <div id="loading-overlay" class="loading-overlay" aria-hidden="true" aria-live="polite">
+    <div class="loading-content">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <h3>Processing Weather Data</h3>
+      <p id="loading-text">Please wait while we analyze the data...</p>
+    </div>
+  </div>
+
+  <div id="notification-container" class="notification-container" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- =================== SCRIPTS =================== -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
